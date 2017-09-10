@@ -21,10 +21,10 @@ There are more than one way to do this:
 Application’s requirements that need specialized drawing and control of the graphics animations can be achieved by drawing to a Canvas class. A canvas serves as a pretense, or interface to the actual surface upon which your graphics are drawn. Draw operations can be performed to the Canvas. Through the Canvas, application actually draws to the underlying Bitmap, which is placed into the window.
 
 ### 1. Drawing into the onDraw(Canvas):
-       If you are drawing directly into the onDraw(Canvas), then Canvas is already provided to you and you just need to place your drawing calls upon it.
+If you are drawing directly into the onDraw(Canvas), then Canvas is already provided to you and you just need to place your drawing calls upon it.
 
 ### 2. Drawing into SurfaceView:
-       If you are drawing on Surface view, you need to acquire Canvas from lockCanvas().
+If you are drawing on Surface view, you need to acquire Canvas from lockCanvas().
 
 **Note:** We can create a Canvas object as well by defining underlying bitmap object. However, it is not recommended. Recommendation are:
 1. Using Canvas provided by onDraw(Canvas)
@@ -32,7 +32,7 @@ Application’s requirements that need specialized drawing and control of the gr
 
 ### Approaches using Canvas:
 ### _**1. Drawing on a view:**_
-	If application does not require a significant amount of processing or a high frame rate(for eg. chess game, a snake game or any other slowly animated application), then you should consider creating a custom view and drawing with a Canvas in the View.onDraw(Canvas) callback. The most convenient aspect of this is that the Android framework provides a predefined Canvas that can perform your drawing operations.
+If application does not require a significant amount of processing or a high frame rate(for eg. chess game, a snake game or any other slowly animated application), then you should consider creating a custom view and drawing with a Canvas in the View.onDraw(Canvas) callback. The most convenient aspect of this is that the Android framework provides a predefined Canvas that can perform your drawing operations.
 
 ### **Steps:**
 1. Create a subclass of View and implement the onDraw(Canvas) callback, which the Android framework calls to draw the view. 
@@ -44,7 +44,7 @@ Application’s requirements that need specialized drawing and control of the gr
 **Note**: To invalidate a view from a thread other than application’s main thread, you must call postInvalidate() instead of invalidate()
 
 ### _**2. Drawing on a SurfaceView:**_
-	SurfaceView is a special subclass of View, that offers dedicated drawing surface within the view hierarchy. The goal was to offer this drawing surface to application’s worker thread, this way application won’t have to wait until system’s view hierarchy is ready to draw. Instead a worker thread has a reference to SurfaceView object, that can draw to its own Canvas at its own pace.
+SurfaceView is a special subclass of View, that offers dedicated drawing surface within the view hierarchy. The goal was to offer this drawing surface to application’s worker thread, this way application won’t have to wait until system’s view hierarchy is ready to draw. Instead a worker thread has a reference to SurfaceView object, that can draw to its own Canvas at its own pace.
 
 ### **Steps:**
 1. Create a subclass of SurfaceView. This class should implement SurfaceHolder.Callback interface, which provides events that happen in underlying Surface object such as when it is created, changed or destroyed. These events let you know when you can start drawing, whether you need to make adjustments based on new Surface properties, and when to stop drawing and potentially terminate some tasks. The class that extends SurfaceView is also a good place to define the worker thread, which calls all the drawing procedures in your canvas.
